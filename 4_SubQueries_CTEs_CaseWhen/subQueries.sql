@@ -29,3 +29,7 @@ select * from employees where (salary,department) IN (select max(salary),departm
 -- 4. Scalar subquery: Returns exactly one value.
 -- Displays each employee's salary alongside the company average.
 select name, salary, (select avg(salary) from employees) as company_avg from employees;
+
+-- Correlated Subqueries
+-- Find employees earning more than their department's average salary.
+select * from employees e where salary > (select avg(salary) from employees where e.department=department);
